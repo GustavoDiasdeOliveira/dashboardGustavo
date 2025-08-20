@@ -178,6 +178,16 @@
 }
 
 @media (max-width: 586px) {
+    .container,
+    .container * {
+        box-shadow: none !important;
+        border: none;
+    }
+
+    .container .right {
+        width: 100%;
+    }
+
     .container .right .top .user .arrow {
         display: none;
     }
@@ -191,7 +201,6 @@
     .container {
         width: 100%;
         height: auto;
-        
         padding: 0px 10px 10px;
         display: flex;
         flex-direction: column;
@@ -199,7 +208,7 @@
     }
     
     .container .right {
-        padding-top: 10px; /* espaço para o topo com ícones */
+        /* padding-top: 10px;  */
         width: 100%;
     }
 

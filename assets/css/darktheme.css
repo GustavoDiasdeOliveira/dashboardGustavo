@@ -264,20 +264,17 @@ body.bg-dark {
     color: #ccc;
 }
 
-.container.card-dark .right main .projectCard .task h2 {
-    color: rgb(255, 255, 255);
+.container.card-dark .seta {
+    color: #ffffff;
 }
 
-.container.card-dark .right main .projectCard .task h2 bold {
-    color: #dc2626;
-}
-
-.container.card-dark .right main .projectCard .task .line {
+.container.card-dark .seta:hover {
+    color: #ffffff;
     background: rgba(255, 255, 255, 0.1);
 }
 
-.container.card-dark .right main .projectCard .task .line::before {
-    background: #e0353b;
+.container.card-dark .seta.disabled {
+    color: rgba(255, 255, 255, 0.2);
 }
 
 /* Calendario */
@@ -335,26 +332,43 @@ body.bg-dark {
     color: #ffffff;
 }
 
-.container.card-dark .right main .myTasks .tasks ul li::before {
-    background: rgba(255, 255, 255, 0.1);
+.container.card-dark .prescription-card {
+    background: rgba(0, 0, 0, 0);
+    border: 1px solid #00000000;
 }
 
-.container.card-dark .right main .myTasks .tasks ul li .tasksIconName .tasksIcon.done {
+.container.card-dark .prescription-title {
     color: #ffffff;
-    background: #059669;
 }
 
-.container.card-dark .right main .myTasks .tasks ul li .tasksIconName .tasksIcon.notDone {
-    background: #fff;
-    border: 3px solid #999;
+.container.card-dark .prescription-actions .edit-btn {
+    color: orangered;
 }
 
-.container.card-dark .right main .myTasks .tasks ul li .tasksIconName .taskName {
-    color: #fff;
+.container.card-dark .prescription-actions .edit-btn:hover {
+    background: rgba(107, 114, 128, 0.1);
+    color: #ffffff;
 }
 
-.container.card-dark .right main .myTasks .tasks ul li .tasksIconName .tasksName.tasksLine {
-    color: #999;
+.container.card-dark .prescription-actions .delete-btn {
+    color: #ec0000;
+}
+
+.container.card-dark .prescription-details {
+    color: #ccc;
+}
+
+.container.card-dark .prescription-details strong {
+    color: #ffffff;
+}
+
+.container.card-dark .prescription-observations {
+    color: #ccc;
+    border-top: 1px solid rgba(255, 255, 255, 0.589);
+}
+
+.container.card-dark .prescription-observations strong {
+    color: #ffffff;
 }
 
 /* medicaments */
@@ -387,6 +401,11 @@ body.bg-dark {
 
 .container.card-dark .right main .medicaments #medicamentList li .medicamentsUserCity {
     color: #ffff;
+}
+
+.container.card-dark .right main .medicaments #medicamentList li {
+    border-bottom: 1px solid rgb(255, 255, 255);
+    /* Cor da borda para melhor visibilidade */
 }
 
 /* HTML PACIENTE */
@@ -429,50 +448,102 @@ body.bg-dark {
 
 /* HTML SUPORTE */
 .container.card-dark .title-content h1 {
-  font-size: 2rem;
-  color: #ffffff;
-  margin-bottom: 5px;
+    font-size: 2rem;
+    color: #ffffff;
+    margin-bottom: 5px;
 }
 
 .container.card-dark .titleSuporte h3 {
-  font-size: 14px;
-  color: #ccc;
-  font-weight: 400;
+    font-size: 14px;
+    color: #ccc;
+    font-weight: 400;
 }
 
 .container.card-dark .contact-card {
-  background: #22223be6;
-  border: 1px solid rgba(0, 0, 0, 0.158);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    background: #22223be6;
+    border: 1px solid rgba(0, 0, 0, 0.158);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
 }
 
 .container.card-dark .contact-info h3 {
-  color: #ffffff;
+    color: #ffffff;
 }
 
 .container.card-dark .hospital-card {
-  background: #22223be6;
-  border: 1px solid rgba(0, 0, 0, 0.158);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    background: #22223be6;
+    border: 1px solid rgba(0, 0, 0, 0.158);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
 }
 
 .container.card-dark .card-header h3 {
-  color: #ffffff;
+    color: #ffffff;
 }
 
 .container.card-dark .address-section p {
-  color: #ccc;
+    color: #ccc;
 }
 
 .container.card-dark .hours-header span {
-  color: #ffffff;
+    color: #ffffff;
 }
 
 .container.card-dark .hours-list p {
-  color: #ccc;
+    color: #ccc;
 }
 
 .container.card-dark .social-card,
 .container.card-dark .help-card {
-  background: #22223be6;
+    background: #22223be6;
+}
+
+/* Style Configurações main */
+@media (max-width: 586px) {
+    .container.card-dark {
+        background: none;
+        box-shadow: none !important;
+        border: none;
+    }
+
+    .container.card-dark .right main {
+        gap: 12px;
+    }
+
+    .container.card-dark .right main .projectCard {
+        padding: 16px;
+    }
+
+    .container.card-dark .background-theme-options {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1px;
+        margin-left: -10px;
+        margin-right: -8px;
+    }
+
+    .save-button {
+        padding: 6px 6px;
+        font-size: 0.8rem;
+        gap: 4px;
+        border-radius: 5px;
+    }
+
+    .save-button .material-symbols-outlined {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 430px) {
+    .container .right main {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .container .right {
+        width: 100%;
+    }
+
+    .container .right main .projectCard {
+        padding: 12px;
+        border-radius: 16px;
+    }
 }

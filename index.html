@@ -23,13 +23,9 @@
     <link rel="stylesheet" href="assets/css/projectCard1.css">
     <link rel="stylesheet" href="assets/css/timeLine.css">
     <link rel="stylesheet" href="assets/css/calendar.css">
-    <link rel="stylesheet" href="assets/css/projectCard2.css">
     <link rel="stylesheet" href="assets/css/messages.css">
     <link rel="stylesheet" href="assets/css/main/main.css">
     <link rel="stylesheet" href="assets/css/darktheme.css">
-
-
-    <meta name="viewport" content="width=device-width, initial-width.0">
     <title>Responsive Task Dashboard</title>
 </head>
 
@@ -178,64 +174,69 @@
             </div><!-- Fim da div top -->
             <!-- ============= Fim Container Right ============= -->
 
-
             <!-- ============= Project Main ============= -->
             <main>
-                <!-- ============= Project Card1 ============= -->
+                <!-- CARD DE PACIENTE -->
                 <div class="projectCard">
                     <div class="projectTop">
-                        <h2>Paciente<br><span>Hospital Santa Casa</span></h2>
-                        <div class="projectsDots">
-                            <span class="material-symbols-outlined">
-                                more_horiz
-                            </span>
-                        </div><!-- Fim da div projectsDots-->
-                    </div><!-- Fim da div projectTop-->
-                    <div class="projectProgress">
-                        <div class="process">
-                            <h2>In Progress</h2>
-                        </div><!-- Fim da div process-->
-                        <div class="priority">
-                            <h2>High Priority</h2>
-                        </div><!-- Fim da div priority-->
-                    </div><!-- Fim da div projectProgress-->
-                    <div class="projectInfo">
-                        <img src="src/images/profile-2.jpeg" alt="João da Silva">
-                        <div class="details">
-                            <h2>Marvin McKinney</h2>
-                            <p>Idade: 65</p>
-                            <p>Cidade: Praia Grande - SP</p>
+                        <h2>Paciente</h2>
+                        <div class="projectsDots" onclick="paciente_abrirModalPaciente()">
+                            <span class="material-symbols-outlined">add</span>
                         </div>
                     </div>
-                    <div class="task">
-                        <h2>Task Done: <bold>20</bold> / 50</h2>
-                        <span class="line"></span>
-                    </div><!-- Fim da div task-->
-                </div><!-- Fim da div ProjectCard -->
+
+                    <div class="noPacientesMessage" id="paciente_noPacientesMessage">
+                        <span class="material-symbols-outlined">person_off</span>
+                        <p>Nenhum paciente cadastrado</p>
+                        <small>Clique no + para adicionar um paciente</small>
+                    </div>
+
+                    <div class="projectInfo" id="paciente_pacienteInfo" style="display: none;">
+                        <img id="paciente_pacienteFoto" src="src/images/perfil.jpg" alt="Foto do paciente">
+                        <div class="details">
+                            <h2 id="paciente_pacienteNome"></h2>
+                            <p id="paciente_pacienteIdade"></p>
+                            <p id="paciente_pacienteCidade"></p>
+                        </div>
+                    </div>
+
+                    <div class="groupImg" id="paciente_groupImg" style="display: none;">
+                        <span class="material-symbols-outlined seta setaEsquerda" onclick="paciente_rolarPacientes(-1)"
+                            id="paciente_setaEsquerda">chevron_left</span>
+
+                        <div class="lista-pacientes" id="paciente_listaPacientes">
+                            Miniaturas aqui
+                        </div>
+
+                        <span class="material-symbols-outlined seta setaDireita" onclick="paciente_rolarPacientes(1)"
+                            id="paciente_setaDireita">chevron_right</span>
+                    </div>
+                </div>
+
                 <!-- ============= Fim Project Card1 ============= -->
 
                 <div class="myTasks">
                     <div class="tasksHead">
-                        <h2>Painel de Tarefas</h2>
+                        <h2>Painel de Prescrições</h2>
                         <div class="tasksDots">
-                            <span id="addTaskBtn" title="Adicionar tarefa" class="material-symbols-outlined"
-                                style="cursor: pointer;">add</span>
+                            <span id="addTaskBtn" title="Adicionar prescrição" class="material-symbols-outlined"
+                                style="cursor: pointer;">
+                                add
+                            </span>
                         </div>
                     </div>
-
                     <div class="tasks" id="tasks">
-                        <!-- Mensagem padrão caso nenhuma tarefa exista -->
-                        <div class="noTasksMessage" id="noTasksMessage">
-                            <span class="material-symbols-outlined">task_alt</span>
-                            <p>Nenhuma tarefa cadastrada</p>
-                            <small>Clique no + para adicionar uma tarefa</small>
+                        <!-- Mensagem caso nenhuma prescrição exista -->
+                        <div class="noTasksMessage" id="noTasksMessage"
+                            style="display: flex; flex-direction: column; align-items: center;">
+                            <span class="material-symbols-outlined" style="font-size: 48px;">medication</span>
+                            <p>Nenhuma prescrição cadastrada</p>
+                            <small>Clique no + para adicionar uma prescrição</small>
                         </div>
-
-                        <!-- Lista de tarefas dinâmica -->
-                        <ul id="taskList" style="display: none;"></ul>
+                        <!-- Lista de prescrições -->
+                        <ul id="taskList" style="display: none; list-style-type: none; padding: 0; margin: 0;"></ul>
                     </div>
                 </div>
-
 
                 <!-- ============= Fim Project Tasks ============= -->
 
@@ -329,39 +330,154 @@
         </div><!-- Fim da div right-->
     </div><!-- Fim da div container -->
 
-    <!-- Configurações dos CRUDS -->
-
-    <!-- 1° crud taskmodal-->
-    <div class="modal" id="taskModal">
+    <!-- 1° crud pacientes -->
+    <div id="paciente_modalPaciente" class="modal">
         <div class="modal-content">
             <div class="modal-header">
-                <h2>Adicionar Tarefa</h2>
-                <span class="closeBtn" onclick="fecharModal()">×</span>
+                <h2 id="paciente_modalTitulo">Novo Paciente</h2>
+                <span class="close" onclick="paciente_fecharModal()">&times;</span>
             </div>
-            <div class="modal-body">
-                <label for="taskName">Nome da Tarefa:</label>
-                <input type="text" id="taskName">
+            <form id="paciente_formPaciente" onsubmit="paciente_salvarPaciente(event)">
+                <div class="form-group">
+                    <div class="foto-upload">
+                        <img id="paciente_previewFoto" src="src/images/perfil.jpg" alt="Preview">
+                        <input type="file" id="paciente_fotoInput" accept="image/*"
+                            onchange="paciente_previewImagem(event)">
+                        <button type="button" onclick="document.getElementById('paciente_fotoInput').click()">
+                            <span class="material-symbols-outlined">photo_camera</span>
+                            Escolher Foto
+                        </button>
+                    </div>
+                </div>
 
-                <label for="taskPriority">Prioridade (Estrelas):</label>
-                <select id="taskPriority" style="color: gold;">
-                    <option value="1">★☆☆☆☆</option>
-                    <option value="2">★★☆☆☆</option>
-                    <option value="3">★★★☆☆</option>
-                    <option value="4">★★★★☆</option>
-                    <option value="5">★★★★★</option>
-                </select>
+                <div class="form-group">
+                    <label for="paciente_nomeInput">Nome:</label>
+                    <input type="text" id="paciente_nomeInput" required>
+                </div>
 
-                <label style="display: none;"><input type="checkbox" id="taskDone"> Tarefa concluída</label>
+                <div class="form-group">
+                    <label for="paciente_idadeInput">Idade:</label>
+                    <input type="number" id="paciente_idadeInput" min="1" max="150" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="paciente_cidadeInput">Cidade:</label>
+                    <input type="text" id="paciente_cidadeInput" required>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="button" id="paciente_btnExcluir" onclick="paciente_excluirPaciente()"
+                        style="display: none;">
+                        <span class="material-symbols-outlined">delete</span>
+                        Excluir
+                    </button>
+                    <button type="button" onclick="paciente_fecharModal()">Cancelar</button>
+                    <button type="submit" id="paciente_btnSalvar">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- 2° Crud Modal de prescrição -->
+    <div class="prescription-modal" id="taskModal">
+        <div class="prescription-modal-content">
+            <div class="prescription-modal-header">
+                <h2 id="prescriptionModalTitle">Nova Prescrição</h2>
+                <span class="prescription-closeBtn" onclick="fecharModalTarefa()">&times;</span>
             </div>
-            <div class="modal-footer">
-                <button onclick="fecharModal()">Cancelar</button>
-                <button onclick="salvarTarefa()" class="btnSalvar">Salvar</button>
+
+            <div class="prescription-modal-body">
+                <div class="prescription-form-grid">
+                    <div class="prescription-form-group">
+                        <label for="taskName">Paciente *</label>
+                        <input type="text" id="taskName" placeholder="Nome completo do paciente" required />
+                    </div>
+
+                    <div class="prescription-form-group">
+                        <label for="medicationName">Medicamento *</label>
+                        <input type="text" id="medicationName" placeholder="Nome do medicamento" required />
+                    </div>
+
+                    <div class="prescription-form-group">
+                        <label for="dosage">Dosagem *</label>
+                        <input type="text" id="dosage" placeholder="Ex: 1 comprimido, 5ml" required />
+                    </div>
+
+                    <div class="prescription-form-group">
+                        <label for="frequency">Frequência *</label>
+                        <select id="frequency" onchange="toggleCustomFrequency()">
+                            <option value="1x_dia">1x ao dia</option>
+                            <option value="2x_dia">2x ao dia</option>
+                            <option value="3x_dia" selected>3x ao dia</option>
+                            <option value="4x_dia">4x ao dia</option>
+                            <option value="6x_dia">6x ao dia</option>
+                            <option value="8h">A cada 8 horas</option>
+                            <option value="12h">A cada 12 horas</option>
+                            <option value="sos">Se necessário (SOS)</option>
+                            <option value="personalizada">Personalizada</option>
+                        </select>
+                    </div>
+
+                    <div class="prescription-form-group full-width" id="customFrequencyGroup" style="display: none;">
+                        <label for="customFrequency">Frequência Personalizada</label>
+                        <input type="text" id="customFrequency" placeholder="Descreva a frequência personalizada" />
+                    </div>
+
+                    <div class="prescription-form-group">
+                        <label for="startDate">Data de Início *</label>
+                        <input type="date" id="startDate" required />
+                    </div>
+
+                    <div class="prescription-form-group">
+                        <label for="endDate">Data de Fim</label>
+                        <input type="date" id="endDate" />
+                    </div>
+
+                    <div class="prescription-form-group">
+                        <label for="status">Status</label>
+                        <select id="status">
+                            <option value="ativo">Ativo</option>
+                            <option value="inativo">Inativo</option>
+                            <option value="suspenso">Suspenso</option>
+                            <option value="concluido">Concluído</option>
+                        </select>
+                    </div>
+
+                    <div class="prescription-form-group">
+                        <label for="doctorName">Médico Responsável *</label>
+                        <input type="text" id="doctorName" placeholder="Nome do médico" required />
+                    </div>
+
+                    <div class="prescription-form-group full-width">
+                        <label for="nurseResponsible">Enfermeiro Responsável</label>
+                        <input type="text" id="nurseResponsible" placeholder="Nome do enfermeiro" />
+                    </div>
+
+                    <div class="prescription-form-group full-width">
+                        <label for="observations">Observações</label>
+                        <textarea id="observations" placeholder="Observações sobre a prescrição" rows="3"></textarea>
+                    </div>
+
+                    <div class="prescription-form-group full-width">
+                        <label class="prescription-checkbox-label">
+                            <input type="checkbox" id="taskDone" />
+                            <span class="checkmark"></span>
+                            Prescrição administrada
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="prescription-modal-footer">
+                <button type="button" onclick="fecharModalTarefa()">Cancelar</button>
+                <button type="button" onclick="salvarTarefa()" class="btnSalvar" id="saveBtn">Salvar</button>
             </div>
         </div>
     </div>
 
 
-    <!-- 2° crud medicamentos-->
+    <!-- 3° Modal Medicamentos -->
     <div class="modal" id="medicamentModal">
         <div class="modal-content">
             <div class="modal-header">
@@ -386,16 +502,19 @@
     </div>
 
 
-    <!-- Javascript CRUD-->
-    <script src="assets/js/crud-task.js"></script>
-    <script src="assets/js/crud-medicamentos.js"></script>
 
-    <!-- ============= Javascript ============= -->
-    <script src="assets/js/carregarWeb.js"></script> <!-- carregar web -->
-    <script src="assets/js/time.js"></script>
-    <script src="assets/js/menu.js"></script>
-    <script src="assets/js/calendario.js"></script>
-    <script src="assets/js/configurações.js"></script>
+    <!-- ============= Scripts de Configuração e Utilitários ============= -->
+    <script src="assets/js/carregarWeb.js" defer></script> <!-- Funções de carregamento -->
+    <script src="assets/js/time.js" defer></script> <!-- Relógio e tempo -->
+    <script src="assets/js/menu.js" defer></script> <!-- Controle do menu -->
+    <script src="assets/js/calendario.js" defer></script> <!-- Calendário -->
+    <script src="assets/js/configurações.js" defer></script> <!-- Configurações do sistema -->
+
+    <!-- ============= Scripts CRUD ============= -->
+    <script src="assets/js/crud.js" defer></script>
+
+
+
 </body>
 
 </html>

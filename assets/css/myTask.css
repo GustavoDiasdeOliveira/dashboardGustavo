@@ -1,5 +1,4 @@
-/* myTask */
-
+/* ========== myTasks ========== */
 .container .right main .myTasks {
     position: relative;
     width: 100%;
@@ -61,32 +60,13 @@
 }
 
 .container .right main .myTasks .tasks ul li {
-    position: relative;
-    width: 100%;
-    height: calc(100% / 6);
-    display: flex;
     justify-content: space-between;
     align-items: center;
-}
-
-.container .right main .myTasks .tasks ul li::before {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 1.5px;
-    background: rgba(0, 0, 0, .1);
-}
-
-.container .right main .myTasks .tasks ul li:last::before {
-    width: 0;
+    position: relative;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
 }
 
 .container .right main .myTasks .tasks ul li .tasksIconName {
-    position: relative;
-    width: 100%;
-    height: 100%;
     display: flex;
     justify-content: flex-start;
     align-items: center;
@@ -94,7 +74,6 @@
 }
 
 .container .right main .myTasks .tasks ul li .tasksIconName .tasksIcon {
-    position: relative;
     width: 25px;
     height: 25px;
     border-radius: 50%;
@@ -115,7 +94,6 @@
 }
 
 .container .right main .myTasks .tasks ul li .tasksIconName .taskName {
-    position: relative;
     color: #000000;
     cursor: pointer;
 }
@@ -123,6 +101,7 @@
 .container .right main .myTasks .tasks ul li .tasksIconName .tasksName.tasksLine {
     color: #000000;
     cursor: not-allowed;
+    position: relative;
 }
 
 .container .right main .myTasks .tasks ul li .tasksIconName .tasksName.tasksLine::before {
@@ -135,42 +114,24 @@
     background: #999;
 }
 
-.container .right main .myTasks .tasks ul li .tasksStar {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 1.5em;
-}
-
-.container .right main .myTasks .tasks ul li .tasksStar.full {
-    color: #f5c75f;
-}
-
-.container .right main .myTasks .tasks ul li .tasksStar.half {
-    color: #f5c75f;
-}
-
 .myTasks .tasks {
-  max-height: 200px; /* ajuste conforme seu layout */
-  overflow-y: auto;
-  padding-right: 5px; /* para evitar que a rolagem fique colada */
+    max-height: 200px;
+    overflow-y: auto;
+    padding-right: 5px;
 }
 
-/* Estilo da barra de rolagem (opcional, mas deixa bonito) */
 .myTasks .tasks::-webkit-scrollbar {
-  width: 6px;
+    width: 6px;
 }
 
 .myTasks .tasks::-webkit-scrollbar-track {
-  background: transparent;
+    background: transparent;
 }
 
 .myTasks .tasks::-webkit-scrollbar-thumb {
-  background-color: #888;
-  border-radius: 4px;
+    background-color: #888;
+    border-radius: 4px;
 }
-
 
 .noTasksMessage {
     height: 100%;
@@ -183,74 +144,363 @@
     text-align: center;
 }
 
-.noTasksMessage .material-symbols-outlined {
-    font-size: 3rem;
-    color: #696969;
+/* ============= CARD DA PRESCRIÇÃO ============= */
+.prescription-modal {
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.2s ease;
 }
 
-.modal {
+.prescription-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.prescription-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.prescription-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+}
+
+.prescription-title {
+    font-weight: 600;
+    color: #1f2937;
+    font-size: 1rem;
+}
+
+.prescription-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.prescription-actions .edit-btn,
+.prescription-actions .delete-btn {
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+    font-size: 18px;
+}
+
+.prescription-actions .edit-btn {
+    color: #6b7280;
+}
+
+.prescription-actions .edit-btn:hover {
+    background: rgba(107, 114, 128, 0.1);
+    color: #374151;
+}
+
+.prescription-actions .delete-btn {
+    color: #ef4444;
+}
+
+.prescription-actions .delete-btn:hover {
+    background: rgba(239, 68, 68, 0.1);
+    color: #dc2626;
+}
+
+.prescription-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    color: #6b7280;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+}
+
+.prescription-details span {
+    white-space: nowrap;
+}
+
+.prescription-details strong {
+    color: #374151;
+}
+
+.prescription-observations {
+    color: #6b7280;
+    font-size: 0.9rem;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.prescription-observations strong {
+    color: #374151;
+}
+
+/* ============= STATUS ============= */
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status-ativo {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-inativo {
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+.status-suspenso {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-concluido {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+/* ============= CHECKBOX (prescrição administrada) ============= */
+.tasksIcon {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.tasksIcon.done {
+    background: #22c55e;
+    color: white;
+}
+
+.tasksIcon.notDone {
+    background: #e5e7eb;
+    border: 2px solid #d1d5db;
+}
+
+.tasksIcon.notDone:hover {
+    background: #f3f4f6;
+    border-color: #9ca3af;
+}
+
+
+/* ============= CRUD MODAL PRESCRIÇÃO ============= */
+.prescription-card {
+  background: rgb(255, 255, 255);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.2s ease;
+}
+
+/* ============= CRUD MODAL PRESCRIÇÃO ============= */
+.prescription-modal {
   display: none;
   position: fixed;
   z-index: 999;
-  left: 0; top: 0;
-  width: 100%; height: 100%;
-  background: #22223b;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
   justify-content: center;
   align-items: center;
 }
 
-.modal-content {
-  background: #22223be6;
+.prescription-modal-content {
+  background: #1f2937;
   color: white;
-  padding: 20px;
-  border-radius: 10px;
-  width: 400px;
+  padding: 30px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 700px;
+  max-height: 85vh;
+  overflow-y: auto;
   animation: fadeIn 0.3s ease;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
 }
 
-.modal-header {
+.prescription-modal-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.modal-header .closeBtn {
-  cursor: pointer;
+.prescription-modal-header h2 {
   font-size: 1.5rem;
-  color: #fff;
-}
-
-.modal-body {
-  margin-top: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.modal-body input,
-.modal-body select {
-  padding: 10px;
-  border-radius: 5px;
-  border: none;
-  background: #ffffff;
   color: white;
 }
 
-.modal-footer {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 20px;
+.prescription-closeBtn {
+  cursor: pointer;
+  font-size: 2rem;
+  color: #fff;
+  padding: 5px;
+  border-radius: 50%;
+  transition: background-color 0.3s ease;
 }
 
-.modal-footer button {
-  padding: 10px 20px;
+.prescription-closeBtn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.prescription-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.prescription-form-group {
+  margin-bottom: 15px;
+}
+
+.prescription-form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.prescription-form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: white;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.prescription-form-group input,
+.prescription-form-group select,
+.prescription-form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  transition: border-color 0.3s ease;
+}
+
+#frequency option {
+  color: #000;
+}
+
+.prescription-form-group input::placeholder,
+.prescription-form-group textarea::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.prescription-form-group input:focus,
+.prescription-form-group select:focus,
+.prescription-form-group textarea:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2);
+}
+
+.prescription-form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.prescription-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.prescription-checkbox-label input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
+
+.prescription-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.prescription-modal-footer button {
+  padding: 12px 24px;
   border: none;
   border-radius: 8px;
   cursor: pointer;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
 }
 
-.modal-footer .btnSalvar {
-  background: #e91e63;
+.prescription-modal-footer button:first-child {
+  background: rgba(255, 255, 255, 0.1);
   color: white;
+}
+
+.prescription-modal-footer button:first-child:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.btnSalvar {
+  background: #667eea;
+  color: white;
+}
+
+.btnSalvar:hover {
+  background: #5a67d8;
+}
+
+/* ============= RESPONSIVIDADE ============= */
+@media (max-width: 768px) {
+  .prescription-form-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .prescription-modal-content {
+    width: 95%;
+    max-height: 90vh;
+    padding: 25px;
+  }
+
+  .prescription-details {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .prescription-card {
+    padding: 15px;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }

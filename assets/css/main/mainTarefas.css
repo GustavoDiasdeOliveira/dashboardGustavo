@@ -640,6 +640,12 @@
 }
 
 @media (max-width: 586px) {
+    .container,
+    .container * {
+        box-shadow: none !important;
+        border: none;
+    }
+
     .container .right .top .user .arrow {
         display: none;
     }
@@ -683,7 +689,6 @@
     }
 
     .container .right {
-        padding-top: 10px;
         zoom: 100%;
         width: 100%;
     }

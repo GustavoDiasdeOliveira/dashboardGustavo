@@ -299,6 +299,11 @@
   gap: 16px;
 }
 
+#settings-section {
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
 .section-title {
   font-size: 1.125rem;
   font-weight: 600;
@@ -497,6 +502,12 @@
 
 /* Style Configurações main */
 @media (max-width: 586px) {
+  .container,
+  .container * {
+    box-shadow: none !important;
+    border: none;
+  }
+  
   .container .right main {
     padding: 0 5px 20px;
     gap: 12px;
@@ -509,6 +520,9 @@
   .background-theme-options {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    margin-left: -8px;
+    margin-right: -8px;
   }
 
   .save-button {
